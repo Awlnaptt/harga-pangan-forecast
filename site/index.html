@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prediksi Harga Pangan Indonesia</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2/plotly.min.js"></script>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="brand">🌾 Harga Pangan Forecast</div>
+  <nav>
+    <a href="#tren">Tren &amp; Prediksi</a>
+    <a href="#banding">Perbandingan</a>
+    <a href="https://github.com/Awlnaptt/harga-pangan-forecast" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Prediksi Harga Pangan Indonesia</h1>
+  <p>Analisis tren &amp; peramalan harga pangan bulanan dari data PIHPS, memakai model Holt-Winters.</p>
+</section>
+
+<main>
+  <section id="tren" class="panel">
+    <h2>📈 Tren &amp; Prediksi</h2>
+    <div class="controls">
+      <label>Komoditas
+        <select id="selKomoditas"></select>
+      </label>
+      <label>Wilayah
+        <select id="selWilayah"></select>
+      </label>
+      <label>Prediksi berapa bulan ke depan
+        <input id="horizon" type="range" min="1" max="12" value="6">
+        <span id="horizonVal">6</span> bulan
+      </label>
+    </div>
+    <div id="chartTren" class="chart"></div>
+    <div id="metrikEvaluasi" class="metrics"></div>
+    <p class="caption">
+      Data bulanan dari PIHPS. Model Holt-Winters hanya memakai pola harga historis,
+      tanpa variabel eksternal (cuaca, kebijakan, hari besar).
+    </p>
+  </section>
+
+  <section id="banding" class="panel">
+    <h2>⚖️ Perbandingan Komoditas</h2>
+    <div id="chartPerubahan" class="chart"></div>
+    <div id="chartVolatilitas" class="chart"></div>
+    <div id="tabelRingkasan"></div>
+    <h3>Akurasi model per komoditas</h3>
+    <div id="tabelEvaluasi"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Dibuat oleh Najwa Putri Aulia &middot; <a href="https://github.com/Awlnaptt/harga-pangan-forecast" target="_blank" rel="noopener">source code</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
