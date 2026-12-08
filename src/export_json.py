@@ -12,7 +12,7 @@ from statsmodels.tsa.holtwinters import ExponentialSmoothing
 from forecast import MIN_HISTORY_PERIODS, _series_for
 
 PROCESSED = Path(__file__).resolve().parent.parent / "data" / "processed"
-SITE_DATA = Path(__file__).resolve().parent.parent / "site" / "data"
+SITE_DATA = Path(__file__).resolve().parent.parent / "docs" / "data"
 FORECAST_HORIZON = 12
 
 

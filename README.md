@@ -39,7 +39,7 @@ harga-pangan-forecast/
 │   └── forecast.py        # baseline naive + Holt-Winters, evaluasi MAPE/MAE
 ├── dashboard/
 │   └── app.py             # (lama) versi Streamlit — masih bisa dipakai untuk eksplorasi cepat
-├── site/                  # situs statis (HTML/CSS/JS) — tampilan utama untuk portofolio
+├── docs/                  # situs statis (HTML/CSS/JS) — tampilan utama untuk portofolio
 │   ├── index.html
 │   ├── style.css
 │   ├── app.js
@@ -56,20 +56,20 @@ pip install -r requirements.txt
 
 python src/data_prep.py
 python src/forecast.py        # cetak metrik evaluasi ke terminal
-python src/export_json.py     # precompute data+forecast jadi JSON untuk site/
+python src/export_json.py     # precompute data+forecast jadi JSON untuk docs/
 ```
 
 Lalu buka situsnya (harus lewat server lokal, bukan double-click `index.html`,
 karena browser memblokir `fetch()` ke file JSON dari `file://`):
 
 ```bash
-cd site
+cd docs
 python -m http.server
 # buka http://localhost:8000
 ```
 
 Situs ini murni HTML/CSS/JS statis — bisa langsung di-deploy ke GitHub Pages
-(folder `site/` jadi root-nya) untuk dapat link publik, tanpa perlu Streamlit
+(folder `docs/` jadi root-nya) untuk dapat link publik, tanpa perlu Streamlit
 Cloud. Versi Streamlit lama (`dashboard/app.py`) tetap ada kalau mau eksplorasi
 interaktif cepat tanpa precompute.
 
