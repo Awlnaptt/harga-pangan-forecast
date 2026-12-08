@@ -32,6 +32,7 @@ function fmtRp(n) {
       `lalu buka halaman ini lewat <code>python -m http.server</code> (bukan langsung double-click file).</p>`;
     return;
   }
+  document.getElementById("loadingMsg")?.remove();
 
   const komoditasList = [...new Set(Object.values(series).map((s) => s.komoditas))].sort();
   const selKomoditas = document.getElementById("selKomoditas");
@@ -144,3 +145,11 @@ function tableHTML(cols, rows) {
     .join("");
   return `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
 }
+
+// --- Polish: fade-in panel saat discroll ke posisinya ---
+document.querySelectorAll(".panel").forEach((el) => {
+  const io = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) { el.classList.add("in-view"); io.disconnect(); }
+  }, { threshold: 0.1 });
+  io.observe(el);
+});
